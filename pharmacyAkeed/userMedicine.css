@@ -1,0 +1,24 @@
+/* User Medicine Page Styles */
+.quantity-selector {
+  display: flex;
+  gap: 5px;
+}
+
+.quantity-select {
+  width: 70px;
+}
+
+.add-btn {
+  padding: 0.25rem 0.5rem;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .quantity-selector {
+    flex-direction: column;
+  }
+  
+  .quantity-select, .add-btn {
+    width: 100%;
+  }
+}

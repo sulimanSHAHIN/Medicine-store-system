@@ -1,0 +1,50 @@
+body {
+      background: linear-gradient(to right, #87CEEB, #ffffff);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-container {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      max-width: 450px;
+      width: 100%;
+    }
+
+    .login-image {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      margin-bottom: 20px;
+    }
+
+    .form-control {
+      border-radius: 10px;
+    }
+
+    .btn-sky {
+      background-color: #87CEEB !important;
+      color: white !important;
+      border-radius: 10px !important;
+      font-weight: 500 !important;
+    }
+
+    .btn-sky:hover {
+      background-color: #5bbbe0 !important;
+    }
+
+    .register-link {
+      margin-top: 15px;
+      display: block;
+      text-align: center;
+    }
+
+    @media (max-width: 576px) {
+      .login-container {
+        padding: 20px;
+      }
+    }

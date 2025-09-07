@@ -1,0 +1,115 @@
+/* Orders Page Styles */
+.orders-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.order-card {
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #eee;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.order-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  align-items: center;
+}
+
+.order-id {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.order-date {
+  color: #7f8c8d;
+  font-size: 0.9rem;
+}
+
+.order-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+.status-processing {
+  background-color: #fff3cd;
+  color: #e67e22;
+}
+
+.status-completed {
+  background-color: #d4edda;
+  color: #27ae60;
+}
+
+.order-total {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.total-label {
+  color: #7f8c8d;
+}
+
+.total-amount {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.order-items {
+  padding: 15px 20px;
+}
+
+.items-table {
+  margin-bottom: 0;
+}
+
+.items-table th {
+  background-color: #f8f9fa;
+  border-bottom: 2px solid #dee2e6;
+  font-weight: 600;
+  color: #495057;
+}
+
+.items-table td {
+  padding: 10px;
+  border-top: 1px solid #f1f1f1;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .order-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .order-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  
+  .items-table {
+    display: block;
+    overflow-x: auto;
+  }
+}

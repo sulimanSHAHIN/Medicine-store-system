@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pharmacy Dashboard - Orders</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="./dashboard.css">
+  <link rel="stylesheet" href="./order.css">
+</head>
+<body>
+
+  <!-- Sidebar Navigation -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <h3><i class="fas fa-prescription-bottle-alt me-2"></i>PharmaCare</h3>
+    </div>
+    <ul class="sidebar-menu">
+      <li>
+        <a href="dashboard.html">
+          <i class="fas fa-list"></i>
+          <span>Categories</span>
+        </a>
+      </li>
+      <li class="dropdown">
+        <a href="#" class="dropdown-toggle">
+          <i class="fas fa-chart-bar"></i>
+          <span>Reports</span>
+          <i class="fas fa-chevron-down dropdown-icon"></i>
+        </a>
+        <ul class="dropdown-submenu">
+          <li><a href="lowStock.html"><i class="fas fa-box-open me-2"></i>Low-Stock</a></li>
+          <li><a href="expired.html"><i class="fas fa-calendar-times me-2"></i>Expired</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="./order.html">
+          <i class="fas fa-clipboard-list"></i>
+          <span>All Orders</span>
+        </a>
+      </li>
+      <li class="active">
+        <a href="#">
+          <i class="fas fa-clipboard-list"></i>
+          <span>Processed Orders</span>
+        </a>
+      </li>
+    </ul>
+    <div class="sidebar-footer">
+      <a href="#" id="logout" class="logout-btn">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Top Navigation Bar -->
+    <nav class="top-navbar">
+      <div class="container-fluid">
+        <div class="category-title">
+          <i class="fas fa-shopping-cart me-2"></i>
+          <span>All Orders</span>
+        </div>
+        <div class="search-container">
+          <a href="./search.html">
+          <div class="input-group">
+            <input type="text" class="form-control search-input" placeholder="Search orders...">
+            <button class="btn search-btn" type="button">
+              <i class="fas fa-search"></i>
+            </button>
+          </div>
+        </a>
+        </div>
+        <div class="nav-right">
+          <div class="user-profile">
+            <span class="username">Admin</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="page-content">
+      <div class="container-fluid">
+        <div class="orders-container appender">
+
+          <!-- Order Card 2 -->
+          <div class="order-card">
+            <div class="order-header">
+              <div class="order-info">
+                <span class="order-id">Order #1002</span>
+                <span class="order-user">Sarah Johnson</span>
+                <span class="order-date">2023-12-16</span>
+              </div>
+              <div class="order-total">
+                <span class="total-label">Total:</span>
+                <span class="total-amount">$68.50</span>
+              </div>
+            </div>
+            
+            <div class="order-items">
+              <table class="table items-table">
+                <thead>
+                  <tr>
+                    <th>Medicine</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Azithromycin 500mg</td>
+                    <td>3 boxes</td>
+                    <td>$56.25</td>
+                  </tr>
+                  <tr>
+                    <td>Paracetamol 500mg</td>
+                    <td>2 boxes</td>
+                    <td>$12.25</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            
+            <div class="order-footer">
+              <div class="order-status status-processing">
+                <i class="fas fa-spinner"></i> Processing
+              </div>
+              <button class="btn btn-sm btn-success complete-btn">
+                <i class="fas fa-check"></i> Mark as Completed
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Sidebar dropdown functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const dropdownToggles = document.querySelectorAll('.sidebar-menu .dropdown-toggle');
+      
+      dropdownToggles.forEach(toggle => {
+        toggle.addEventListener('click', function(e) {
+          e.preventDefault();
+          const parentItem = this.parentElement;
+          const submenu = this.nextElementSibling;
+          
+          // Close other open dropdowns
+          document.querySelectorAll('.sidebar-menu .dropdown-submenu').forEach(menu => {
+            if (menu !== submenu) {
+              menu.style.maxHeight = '0';
+              menu.parentElement.classList.remove('open');
+            }
+          });
+          
+          // Toggle current dropdown
+          parentItem.classList.toggle('open');
+          if (parentItem.classList.contains('open')) {
+            submenu.style.maxHeight = submenu.scrollHeight + 'px';
+          } else {
+            submenu.style.maxHeight = '0';
+          }
+        });
+      });
+
+      // Complete order buttons
+      document.querySelectorAll('.complete-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const orderCard = this.closest('.order-card');
+          const statusDiv = orderCard.querySelector('.order-status');
+          
+          // Update status
+          statusDiv.classList.remove('status-processing');
+          statusDiv.classList.add('status-completed');
+          statusDiv.innerHTML = '<i class="fas fa-check-circle"></i> Completed';
+          
+          // Remove the complete button
+          this.remove();
+          
+          // You would typically send an AJAX request here to update the status in your database
+        });
+      });
+    });
+  </script>
+  <script src="./processedOrder.js"></script>
+  <script src="./logout.js"></script>
+
+</body>
+</html>
